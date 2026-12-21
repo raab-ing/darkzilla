@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # build-msys2.sh - build darkzilla (FileZilla Client + dark mode) for Windows.
 #
-# Runs inside an MSYS2 MINGW64 shell (GitHub Actions windows-latest via
-# msys2/setup-msys2, or a local MSYS2 install).
+# Runs inside an MSYS2 UCRT64 shell (GitHub Actions windows-latest via
+# msys2/setup-msys2, or a local MSYS2 install). MINGW64 is deprecated upstream
+# and no longer receives new packages.
 #
 #   usage: build-msys2.sh <filezilla-version>
 #
@@ -15,8 +16,11 @@ set -euo pipefail
 
 FZVER="${1:?usage: build-msys2.sh <filezilla-version>}"
 WXVER="${WXVER:-3.3.3}"
-LIBFZVER="${LIBFZVER:-0.57.0}"
-FZSSHVER="${FZSSHVER:-1.4.0}"
+# Minimums are dictated by FileZilla's configure.ac (libfilezilla >= 0.59.0,
+# libfzssh-client >= 1.5.2 for FileZilla 3.72.x); bump when upstream requires
+# newer. Latest packaged sources come from the Debian pool.
+LIBFZVER="${LIBFZVER:-0.59.0}"
+FZSSHVER="${FZSSHVER:-1.5.2}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"          # darkzilla repo root
 WORK="${WORK:-$PWD/work}"

@@ -80,12 +80,17 @@ repackaged here as a patch series + automated build pipeline.
 Everything runs in CI, but you can build locally with MSYS2:
 
 ```sh
-# in an MSYS2 MINGW64 shell
-pacman -S --needed patch zip tar curl make
-pacboy -S toolchain:p pkgconf:p nettle:p gnutls:p sqlite3:p gettext:p \
-         libidn2:p boost:p gmp:p argon2:p meson:p ninja:p
-scripts/build-msys2.sh 3.71.0
-# produces work/dist/darkzilla-3.71.0-win64.zip
+# in an MSYS2 UCRT64 shell
+pacman -S --needed patch zip tar curl make diffutils findutils
+pacman -S --needed mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-make \
+         mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-nettle \
+         mingw-w64-ucrt-x86_64-gnutls mingw-w64-ucrt-x86_64-sqlite \
+         mingw-w64-ucrt-x86_64-gettext-tools mingw-w64-ucrt-x86_64-libidn2 \
+         mingw-w64-ucrt-x86_64-boost mingw-w64-ucrt-x86_64-gmp \
+         mingw-w64-ucrt-x86_64-argon2 mingw-w64-ucrt-x86_64-meson \
+         mingw-w64-ucrt-x86_64-ninja
+scripts/build-msys2.sh 3.72.1
+# produces work/dist/darkzilla-3.72.1-win64.zip
 ```
 
 Dependency versions are pinned at the top of `scripts/build-msys2.sh`
