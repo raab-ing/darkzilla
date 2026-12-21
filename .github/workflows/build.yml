@@ -102,13 +102,15 @@ jobs:
 
       # The dependency stack (libfilezilla, fzssh, wxWidgets) is by far the
       # slowest part; reuse it when the inputs that affect it haven't moved.
+      # build-msys2.sh stamps the prefixes with the dep versions they were
+      # built for, so a version bump safely invalidates a restored cache.
       - uses: actions/cache@v4
         with:
           path: |
             work/prefix
             work/wx33
-          key: deps-${{ runner.os }}-${{ hashFiles('scripts/build-msys2.sh', 'patches/wxwidgets/*') }}
-          restore-keys: deps-${{ runner.os }}-
+          key: deps-ucrt64-${{ runner.os }}-${{ hashFiles('scripts/build-msys2.sh', 'patches/wxwidgets/*') }}
+          restore-keys: deps-ucrt64-${{ runner.os }}-
 
       - name: Build darkzilla ${{ needs.check.outputs.version }}
         run: bash scripts/build-msys2.sh "${{ needs.check.outputs.version }}"

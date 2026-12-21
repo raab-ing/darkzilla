@@ -28,6 +28,23 @@ PREFIX="$WORK/prefix"                            # dep install prefix
 WXPREFIX="$WORK/wx33"                            # wxWidgets 3.3 prefix (separate, so it can't clash)
 DIST="$WORK/dist"
 
+# CI restores work/prefix + work/wx33 from cache across runs, so "cached"
+# must mean "cached AND built for the pinned versions". Stamp each prefix
+# with what it contains and wipe on mismatch; a missing stamp alongside
+# existing artifacts means a pre-stamp cache — wipe to be safe.
+PREFIX_STAMP="$PREFIX/.dep-versions"
+if [ -e "$PREFIX/lib" ] \
+   && [ "$(cat "$PREFIX_STAMP" 2>/dev/null || true)" != "$LIBFZVER $FZSSHVER" ]; then
+    echo ">> dep versions changed (want libfilezilla $LIBFZVER, fzssh $FZSSHVER) - rebuilding"
+    rm -rf "$PREFIX"
+fi
+WXPREFIX_STAMP="$WXPREFIX/.wx-ver"
+if [ -e "$WXPREFIX/bin" ] \
+   && [ "$(cat "$WXPREFIX_STAMP" 2>/dev/null || true)" != "$WXVER" ]; then
+    echo ">> wxWidgets version changed (want $WXVER) - rebuilding"
+    rm -rf "$WXPREFIX"
+fi
+
 mkdir -p "$WORK" "$PREFIX/bin" "$PREFIX/lib/pkgconfig" "$PREFIX/include" "$DIST"
 export PATH="$PREFIX/bin:$PATH"
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
@@ -131,6 +148,7 @@ meson setup build --prefix="$PREFIX" --buildtype=release
 meson compile -C build
 meson install -C build
 fi
+echo "$LIBFZVER $FZSSHVER" > "$PREFIX_STAMP"
 
 # ---------------------------------------------------------------- wxWidgets
 if [ -f "$WXPREFIX/bin/wx-config" ]; then
@@ -160,6 +178,7 @@ if [ ! -f "$WXPREFIX/bin/wx-config" ]; then
     cp -f wx-config "$WXPREFIX/bin/" && chmod +x "$WXPREFIX/bin/wx-config"
 fi
 fi
+echo "$WXVER" > "$WXPREFIX_STAMP"
 
 # wx-config wrapper that pins the 3.3 prefix (avoids /mingw64 ambiguity).
 mkdir -p "$WORK/bin"
