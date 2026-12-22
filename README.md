@@ -45,7 +45,9 @@ shared with any stock FileZilla install).
 
 A scheduled GitHub Actions workflow checks weekly for new upstream FileZilla
 releases. When one appears, it applies the patch series, builds, and publishes
-a new `darkzilla` release automatically.
+a new `darkzilla` release automatically. The pipeline also rebuilds whenever
+the patch series or build inputs themselves change, so rendering fixes reach
+the published release without waiting for upstream.
 
 To update your install, double-click **`update.cmd`** in
 `%LOCALAPPDATA%\darkzilla` (or in a freshly extracted zip), or run:
@@ -69,7 +71,7 @@ Summary:
 | `patches/filezilla/0001-port-to-wxwidgets-3.3.patch` | Compile/runtime fixes so FileZilla builds and behaves correctly on wxWidgets 3.3 |
 | `patches/filezilla/0002-enable-dark-mode.patch` | `MSWEnableDarkMode()` (follow-system) + readable group-box labels in dark mode |
 | `patches/filezilla/0003-dark-mode-filelist-flicker.patch` | Fix file-list hover flicker in dark mode |
-| `patches/wxwidgets/wx333-darkmode-ownerdrawn-fixes.patch` | wxWidgets fix: route `WM_DRAWITEM` by HWND — without it, checkboxes/radio buttons render blank in dark dialogs |
+| `patches/wxwidgets/wx33x-darkmode-ownerdrawn-fixes.patch` | wxWidgets fix: route `WM_DRAWITEM` by HWND — without it, checkboxes/radio buttons render blank in dark dialogs |
 
 Patch set derived from the excellent reference implementation at
 [Pharaoh2k/FileZilla-Themed-For-Windows](https://github.com/Pharaoh2k/FileZilla-Themed-For-Windows),

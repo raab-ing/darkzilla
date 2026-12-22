@@ -44,9 +44,14 @@ jobs:
             latest="$(bash scripts/check-upstream.sh)"
           fi
           last="$(cat UPSTREAM_VERSION | tr -d '[:space:]')"
-          echo "latest=$latest last=$last"
+          # Rebuild not only when upstream moves: our own build inputs
+          # (build script, patches, this workflow's package list) matter too.
+          # The publish step records their hash in .build-inputs-hash.
+          inputs_hash="$(cat scripts/build-msys2.sh patches/filezilla/* patches/wxwidgets/* .github/workflows/build.yml | sha256sum | cut -d' ' -f1)"
+          built_hash="$(cat .build-inputs-hash 2>/dev/null | tr -d '[:space:]' || true)"
+          echo "latest=$latest last=$last inputs=$inputs_hash built=$built_hash"
           echo "version=$latest" >> "$GITHUB_OUTPUT"
-          if [ "$latest" = "$last" ] && [ "${FORCE:-false}" != "true" ]; then
+          if [ "$latest" = "$last" ] && [ "$inputs_hash" = "$built_hash" ] && [ "${FORCE:-false}" != "true" ]; then
             echo "should_build=false" >> "$GITHUB_OUTPUT"
           else
             echo "should_build=true" >> "$GITHUB_OUTPUT"
@@ -138,6 +143,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "$FZVER" > UPSTREAM_VERSION
-          git add UPSTREAM_VERSION
+          cat scripts/build-msys2.sh patches/filezilla/* patches/wxwidgets/* .github/workflows/build.yml | sha256sum | cut -d' ' -f1 > .build-inputs-hash
+          git add UPSTREAM_VERSION .build-inputs-hash
           git commit -m "Built FileZilla $FZVER" || true
           git push origin "HEAD:${{ github.ref_name }}"

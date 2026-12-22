@@ -15,7 +15,7 @@
 set -euo pipefail
 
 FZVER="${1:?usage: build-msys2.sh <filezilla-version>}"
-WXVER="${WXVER:-3.3.3}"
+WXVER="${WXVER:-3.3.4}"
 # Minimums are dictated by FileZilla's configure.ac (libfilezilla >= 0.59.0,
 # libfzssh-client >= 1.5.2 for FileZilla 3.72.x); bump when upstream requires
 # newer. Latest packaged sources come from the Debian pool.
@@ -162,7 +162,7 @@ tar -xf wx.tar.bz2 -C wx-src --strip-components=1
 cd wx-src
 # Route WM_DRAWITEM by control HWND, not id: FileZilla reuses one id for many
 # owner-drawn controls, so stock wx leaves dark-mode checkboxes unpainted.
-patch -p1 < "$ROOT/patches/wxwidgets/wx333-darkmode-ownerdrawn-fixes.patch"
+patch -p1 < "$ROOT/patches/wxwidgets/wx33x-darkmode-ownerdrawn-fixes.patch"
 mkdir -p build-msw && cd build-msw
 ../configure --prefix="$WXPREFIX" \
     --enable-printfposparam --with-msw --disable-tests --without-opengl \
