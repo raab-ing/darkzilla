@@ -7,7 +7,6 @@
   <a href="https://github.com/raab-ing/darkzilla/releases/latest"><img src="https://img.shields.io/github/v/release/raab-ing/darkzilla?style=for-the-badge&label=release" alt="Latest release"></a>
   <a href="https://github.com/raab-ing/darkzilla/releases"><img src="https://img.shields.io/github/downloads/raab-ing/darkzilla/total?style=for-the-badge&label=downloads" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge" alt="Platform: Windows 10/11">
-  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge" alt="License: GPL-3.0-or-later"></a>
 </p>
 
 <p align="center">
