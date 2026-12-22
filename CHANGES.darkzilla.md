@@ -3,7 +3,7 @@
 Per GPLv3 §5, this file lists the changes darkzilla applies to the upstream
 FileZilla Client source distribution (`filezilla_<ver>.orig.tar.xz`).
 
-- **Base version:** FileZilla 3.71.0 (see `UPSTREAM_VERSION` for the current one)
+- **Base version:** FileZilla 3.72.1 (see `UPSTREAM_VERSION` for the current one)
 - **License:** unchanged — GNU GPL v3 or (at your option) any later version
 - **Derived from:** Pharaoh2k/FileZilla-Themed-For-Windows (GPLv3+), adapted
   into a patch series
@@ -37,10 +37,10 @@ FileZilla Client source distribution (`filezilla_<ver>.orig.tar.xz`).
 
 ## wxWidgets patch (`patches/wxwidgets/`)
 
-Applied to the wxWidgets 3.3.3 source before building — not part of the
+Applied to the wxWidgets 3.3.x source before building — not part of the
 FileZilla tree:
 
-- `wx333-darkmode-ownerdrawn-fixes.patch` — `src/msw/window.cpp`: route
+- `wx33x-darkmode-ownerdrawn-fixes.patch` — `src/msw/window.cpp`: route
   `WM_DRAWITEM` to the owner-drawn control by HWND instead of by id.
   FileZilla reuses `nullID = wxID_HIGHEST` for many controls, so the id-based
   lookup dispatched the draw to the wrong control, leaving dark-mode
@@ -48,7 +48,9 @@ FileZilla tree:
 
 ## Build-level differences from upstream binaries
 
-- Built against wxWidgets **3.3.3** (upstream: 3.2.x)
+- Built against wxWidgets **3.3.4** (upstream: 3.2.x) — 3.3.4 upstreams the
+  dark status-bar alpha fix (wxWidgets #25521), so status bars render clean
+  dark instead of black-bordered
 - Configured with `--disable-manualupdatecheck` (the stock updater would
   install non-dark builds; updates ship as darkzilla releases)
 - The `fzshellext` Explorer context-menu extension is not built (its nested
